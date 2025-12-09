@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Firefly Chat App</title>
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  <link href="style.css" rel="stylesheet" />
+  <script
+    src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.7.2/socket.io.min.js"
+    integrity="sha512-Xm9qbB6Pu06k3PUwPj785dyTl6oHxgsv9nHp7ej7nCpAqGZT3OZpsELuCYX05DdonFpTlBpXMOxjavIAIUwr0w=="
+    crossorigin="anonymous"
+    referrerpolicy="no-referrer"
+  ></script>
+  <script defer src="app.js"></script>
+</head>
+
+<body>
+  <header>
+    <h1>Firefly Chat</h1>
+    <p class="subtitle">Real-time messaging with multi-protocol routing</p>
+  </header>
+
+  <main>
+    <form class="form-join">
+      <input
+        type="text"
+        id="name"
+        maxlength="20"
+        placeholder="Your username"
+        size="10"
+        required
+      />
+      <input
+        type="text"
+        id="room"
+        placeholder="Chat room"
+        size="10"
+        required
+        value="general"
+      />
+      <button id="join" type="submit">Join Room</button>
+    </form>
+
+    <ul class="chat-display"></ul>
+
+    <div class="bluetooth-selector" id="bluetoothSelector" style="display: none;">
+      <div class="bluetooth-selector-header">
+        <i class="material-icons">bluetooth_searching</i>
+        <span>Select Bluetooth Device</span>
+        <button id="bluetoothRescan" class="bluetooth-rescan-btn" type="button">
+          <i class="material-icons">refresh</i> Rescan
+        </button>
+      </div>
+      <select id="bluetoothDeviceSelect" class="bluetooth-device-select">
+        <option value="">-- Select a device --</option>
+      </select>
+    </div>
+
+    <div class="info-bar">
+      <div class="protocol-legend">
+        <span class="legend-title">Transport:</span>
+        <button class="transport-btn active" data-protocol="auto">
+          <i class="material-icons">auto_mode</i> Auto
+        </button>
+        <button class="transport-btn" data-protocol="socket">
+          <i class="material-icons">wifi</i> Local
+        </button>
+        <button class="transport-btn" data-protocol="firebase">
+          <i class="material-icons">cloud</i> Internet
+        </button>
+        <button class="transport-btn" data-protocol="multicast">
+          <i class="material-icons">settings_input_antenna</i> Multicast
+        </button>
+        <button class="transport-btn" data-protocol="bluetooth">
+          <i class="material-icons">bluetooth</i> Bluetooth
+        </button>
+      </div>
+      <p class="room-list"></p>
+    </div>
+
+    <form class="form-msg">
+      <input
+        type="text"
+        id="message"
+        placeholder="Type your message..."
+        required
+      />
+      <button type="submit">Send</button>
+    </form>
+  </main>
+</body>
+</html>
